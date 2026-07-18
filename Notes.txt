@@ -1,0 +1,153 @@
+Mitigation : bloquer l'accès direct à ce fichier au niveau du reverse proxy. Vu que Coolify utilise Traefik devant ton app, le plus simple si ton app tourne derrière Nginx dans le conteneur est d'ajouter une règle :
+
+location = /build/manifest.json {
+    deny all;
+    return 404;
+}
+
+Si tu n'as pas de Nginx custom (déploiement Coolify par défaut), dis-moi comment ton Dockerfile sert l'app (php-fpm+nginx, Octane, serve) et je te donne la règle exacte adaptée.
+
+
+
+Voici un schéma de BDD pour un MVP e-commerce, en syntaxe DBML (à coller directement sur dbdiagram.io).
+Approche
+Je pars sur l'essentiel pour un MVP : catalogue produits (avec variantes simples), panier, commandes, paiements, adresses. Je laisse volontairement de côté les promos, le multi-vendeur, les avis avancés, etc. — à ajouter plus tard si besoin.
+dbmlTable users {
+  id bigint [pk, increment]
+  name varchar
+  email varchar [unique, not null]
+  password varchar
+  role varchar [note: 'customer, admin']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table addresses {
+  id bigint [pk, increment]
+  user_id bigint [ref: > users.id]
+  label varchar [note: 'home, work...']
+  full_name varchar
+  phone varchar
+  line1 varchar
+  line2 varchar
+  city varchar
+  postal_code varchar
+  country varchar
+  is_default boolean [default: false]
+  created_at timestamp
+}
+
+Table categories {
+  id bigint [pk, increment]
+  parent_id bigint [ref: > categories.id, note: 'nullable, pour sous-catégories']
+  name varchar
+  slug varchar [unique]
+}
+
+Table products {
+  id bigint [pk, increment]
+  category_id bigint [ref: > categories.id]
+  name varchar
+  slug varchar [unique]
+  description text
+  price decimal [note: 'prix de base, en centimes idéalement']
+  is_active boolean [default: true]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table product_images {
+  id bigint [pk, increment]
+  product_id bigint [ref: > products.id]
+  url varchar
+  position int [default: 0]
+}
+
+Table product_variants {
+  id bigint [pk, increment]
+  product_id bigint [ref: > products.id]
+  sku varchar [unique]
+  name varchar [note: 'ex: Taille M / Couleur Rouge']
+  price decimal [note: 'nullable, override le prix du produit si besoin']
+  stock int [default: 0]
+}
+
+Table carts {
+  id bigint [pk, increment]
+  user_id bigint [ref: > users.id, note: 'nullable si guest checkout']
+  session_id varchar [note: 'pour les visiteurs non connectés']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table cart_items {
+  id bigint [pk, increment]
+  cart_id bigint [ref: > carts.id]
+  product_variant_id bigint [ref: > product_variants.id]
+  quantity int [default: 1]
+  unit_price decimal [note: 'snapshot du prix au moment de l ajout']
+}
+
+Table orders {
+  id bigint [pk, increment]
+  user_id bigint [ref: > users.id]
+  status varchar [note: 'pending, paid, shipped, delivered, cancelled']
+  shipping_address_id bigint [ref: > addresses.id]
+  billing_address_id bigint [ref: > addresses.id]
+  subtotal decimal
+  shipping_cost decimal
+  total decimal
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table order_items {
+  id bigint [pk, increment]
+  order_id bigint [ref: > orders.id]
+  product_variant_id bigint [ref: > product_variants.id]
+  product_name_snapshot varchar [note: 'garder trace même si le produit change']
+  quantity int
+  unit_price decimal
+}
+
+Table payments {
+  id bigint [pk, increment]
+  order_id bigint [ref: > orders.id]
+  provider varchar [note: 'stripe, paypal...']
+  provider_payment_id varchar
+  status varchar [note: 'pending, succeeded, failed, refunded']
+  amount decimal
+  created_at timestamp
+}
+Points clés du design
+
+product_variants sert de pivot central : même les produits sans déclinaison (taille/couleur) ont une variante "par défaut". Ça évite de dupliquer la logique panier/commande pour gérer variante vs pas-variante.
+Snapshots (unit_price, product_name_snapshot) dans order_items : indispensable pour ne pas fausser l'historique de commande si tu changes le prix ou le nom d'un produit plus tard.
+carts supporte le guest checkout via session_id, en plus du user_id.
+Adresses séparées de facturation/livraison dans orders, réutilisables depuis la table addresses.
+
+Si tu veux, je peux aussi te sortir une version avec coupons/promo codes et gestion de stock par mouvement (stock_movements) pour un cran au-dessus du strict MVP — dis-moi si ton use case en a besoin.
+
+3. DIRECTION ARTISTIQUE
+
+Créer une identité visuelle premium, chaleureuse et éditoriale.
+
+Palette principale
+fond ivoire chaud : #F7F4EF
+blanc cassé : #FFFDFC
+texte principal : #1D1D1B
+texte secondaire : #6F6A63
+beige doux : #E9E1D7
+brun profond : #493B32
+accent terracotta : #B66A4A
+accent vert sauge : #87917B
+
+Éviter :
+
+les effets néon ;
+les dégradés trop agressifs ;
+les cartes génériques partout ;
+les grosses ombres artificielles ;
+les boutons excessivement colorés ;
+les animations décoratives inutiles ;
+l’aspect “dashboard SaaS”.

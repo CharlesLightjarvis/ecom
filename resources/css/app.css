@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Space Grotesk', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: #f7f4ef;
+    --foreground: #1d1d1b;
+    --card: #fffdfc;
+    --card-foreground: #1d1d1b;
+    --popover: #fffdfc;
+    --popover-foreground: #1d1d1b;
+    --primary: #493b32;
+    --primary-foreground: #fffdfc;
+    --secondary: #e9e1d7;
+    --secondary-foreground: #1d1d1b;
+    --muted: #e9e1d7;
+    --muted-foreground: #6f6a63;
+    --accent: #b66a4a;
+    --accent-foreground: #fffdfc;
+    --destructive: #b3402e;
+    --destructive-foreground: #fffdfc;
+    --border: #e9e1d7;
+    --input: #e9e1d7;
+    --ring: #87917b;
+    --chart-1: #b66a4a;
+    --chart-2: #87917b;
+    --chart-3: #493b32;
+    --chart-4: #c9a46f;
+    --chart-5: #6f6a63;
+    --radius: 0.75rem;
+    --sidebar: #fffdfc;
+    --sidebar-foreground: #1d1d1b;
+    --sidebar-primary: #493b32;
+    --sidebar-primary-foreground: #fffdfc;
+    --sidebar-accent: #e9e1d7;
+    --sidebar-accent-foreground: #1d1d1b;
+    --sidebar-border: #e9e1d7;
+    --sidebar-ring: #87917b;
+}
+
+.dark {
+    --background: #241c17;
+    --foreground: #f3eae0;
+    --card: #2c221c;
+    --card-foreground: #f3eae0;
+    --popover: #2c221c;
+    --popover-foreground: #f3eae0;
+    --primary: #d9cbbb;
+    --primary-foreground: #241c17;
+    --secondary: #34281f;
+    --secondary-foreground: #f3eae0;
+    --muted: #34281f;
+    --muted-foreground: #b7a99a;
+    --accent: #d08a63;
+    --accent-foreground: #241c17;
+    --destructive: #c2604a;
+    --destructive-foreground: #fff5ef;
+    --border: #46372e;
+    --input: #46372e;
+    --ring: #9ba68c;
+    --chart-1: #d08a63;
+    --chart-2: #9ba68c;
+    --chart-3: #8a7561;
+    --chart-4: #d9ba8c;
+    --chart-5: #b7a99a;
+    --sidebar: #1e1712;
+    --sidebar-foreground: #f3eae0;
+    --sidebar-primary: #d9cbbb;
+    --sidebar-primary-foreground: #241c17;
+    --sidebar-accent: #34281f;
+    --sidebar-accent-foreground: #f3eae0;
+    --sidebar-border: #46372e;
+    --sidebar-ring: #9ba68c;
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background font-sans text-foreground;
+    }
+}
